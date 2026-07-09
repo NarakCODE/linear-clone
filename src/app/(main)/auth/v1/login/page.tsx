@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Command } from "lucide-react";
 
 import { LoginForm } from "../../_components/login-form";
-import { GoogleButton } from "../../_components/social-auth/google-button";
+import { OAuthButtons } from "../../_components/oauth-buttons";
 
 export default function LoginV1() {
   return (
@@ -30,7 +30,7 @@ export default function LoginV1() {
           </div>
           <div className="space-y-4">
             <LoginForm />
-            <GoogleButton className="w-full" variant="outline" />
+            <OAuthButtons className="grid-cols-1" onGoogleClick={() => console.log("Google OAuth")} onGithubClick={() => console.log("GitHub OAuth")} />
             <p className="text-center text-muted-foreground text-xs">
               Don&apos;t have an account?{" "}
               <Link prefetch={false} href="register" className="text-primary">

@@ -1,19 +1,19 @@
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowUpDown,
-  Bell,
-  ChevronDown,
-  CircleDashed,
-  CircleGauge,
-  Clock3,
-  Copy,
-  EllipsisVertical,
-  FileText,
-  Plus,
-  RefreshCw,
-  Settings,
-  SquareTerminal,
-  Terminal,
-} from "lucide-react";
+  Add01Icon,
+  ArrowDown01Icon,
+  ArrowUpDownIcon,
+  CircleGaugeIcon,
+  CircleIcon,
+  Clock03Icon,
+  ComputerTerminal01Icon,
+  Copy01Icon,
+  File02Icon,
+  MoreVerticalIcon,
+  Notification01Icon,
+  RefreshIcon,
+  Settings01Icon,
+} from "@hugeicons/core-free-icons";
 
 import { SimpleIcon } from "@/components/simple-icon";
 import { Badge } from "@/components/ui/badge";
@@ -44,7 +44,7 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
             variant="ghost"
             className="group -ml-2 h-auto w-full justify-start gap-2 px-2 py-1 hover:bg-transparent aria-expanded:bg-transparent sm:flex-1"
           >
-            <ChevronDown className="group-data-[state=open]:rotate-180" />
+            <HugeiconsIcon icon={ArrowDown01Icon} className="group-data-[state=open]:rotate-180" />
             <div className="flex min-w-0 items-baseline gap-1.5 text-left">
               <span className="shrink-0 font-medium leading-none">{group.organization}</span>
               <span className="min-w-0 truncate text-muted-foreground text-sm">({group.name})</span>
@@ -53,44 +53,44 @@ export function ProjectEnvironments({ group }: { group: InfrastructureGroup }) {
         </CollapsibleTrigger>
         <div className="flex w-full items-center justify-between gap-2 sm:ml-auto sm:w-auto sm:justify-end">
           <Button variant="ghost" size="sm" className="-ml-1.5 sm:ml-0">
-            <Plus data-icon="inline-start" />
+            <HugeiconsIcon icon={Add01Icon} data-icon="inline-start" />
             Add Environment
           </Button>
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="icon-sm">
-                <EllipsisVertical />
+                <HugeiconsIcon icon={MoreVerticalIcon} />
               </Button>
             </DropdownMenuTrigger>
             <DropdownMenuContent className="w-40" align="end">
               <DropdownMenuGroup>
                 {group.rows.length > 0 ? (
                   <DropdownMenuItem>
-                    <FileText />
+                    <HugeiconsIcon icon={File02Icon} />
                     Activity Logs
                   </DropdownMenuItem>
                 ) : null}
                 <DropdownMenuItem>
-                  <Terminal />
+                  <HugeiconsIcon icon={ComputerTerminal01Icon} />
                   Open Console
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Settings />
+                  <HugeiconsIcon icon={Settings01Icon} />
                   Project Settings
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <RefreshCw />
+                  <HugeiconsIcon icon={RefreshIcon} />
                   Sync Status
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Bell />
+                  <HugeiconsIcon icon={Notification01Icon} />
                   Manage Alerts
                 </DropdownMenuItem>
               </DropdownMenuGroup>
               <DropdownMenuSeparator />
               <DropdownMenuGroup>
                 <DropdownMenuItem>
-                  <Copy />
+                  <HugeiconsIcon icon={Copy01Icon} />
                   Copy Project ID
                 </DropdownMenuItem>
               </DropdownMenuGroup>
@@ -125,7 +125,7 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
           <TableRow>
             <TableHead className="font-medium">
               <span className="inline-flex items-center gap-1">
-                Domain <ArrowUpDown className="size-4" />
+                Domain <HugeiconsIcon icon={ArrowUpDownIcon} className="size-4" />
               </span>
             </TableHead>
             <TableHead>Platform</TableHead>
@@ -183,13 +183,13 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
               </TableCell>
               <TableCell>
                 <span className="inline-flex items-center gap-1.5 text-muted-foreground tabular-nums">
-                  <CircleGauge className="size-4" />
+                  <HugeiconsIcon icon={CircleGaugeIcon} className="size-4" />
                   {row.latency}
                 </span>
               </TableCell>
               <TableCell>
                 <span className="inline-flex items-center gap-1.5 text-muted-foreground tabular-nums">
-                  <Clock3 className="size-4" />
+                  <HugeiconsIcon icon={Clock03Icon} className="size-4" />
                   {row.uptime}
                 </span>
               </TableCell>
@@ -216,28 +216,28 @@ function EnvironmentTable({ rows }: { rows: InfrastructureEnvironment[] }) {
                 <DropdownMenu>
                   <DropdownMenuTrigger asChild>
                     <Button variant="ghost" size="icon-sm" className="-mr-2">
-                      <SquareTerminal />
+                      <HugeiconsIcon icon={ComputerTerminal01Icon} />
                     </Button>
                   </DropdownMenuTrigger>
                   <DropdownMenuContent className="w-40" align="end">
                     <DropdownMenuGroup>
                       <DropdownMenuItem>
-                        <FileText />
+                        <HugeiconsIcon icon={File02Icon} />
                         View Logs
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        <Terminal />
+                        <HugeiconsIcon icon={ComputerTerminal01Icon} />
                         Open Console
                       </DropdownMenuItem>
                       <DropdownMenuItem>
-                        <RefreshCw />
+                        <HugeiconsIcon icon={RefreshIcon} />
                         Restart
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
                     <DropdownMenuSeparator />
                     <DropdownMenuGroup>
                       <DropdownMenuItem>
-                        <Copy />
+                        <HugeiconsIcon icon={Copy01Icon} />
                         Copy URL
                       </DropdownMenuItem>
                     </DropdownMenuGroup>
@@ -288,7 +288,7 @@ function EmptyProjectState() {
   return (
     <div className="flex min-h-24 items-center justify-center border-t bg-muted/50 p-4">
       <div className="flex items-center gap-2">
-        <CircleDashed className="size-4" />
+        <HugeiconsIcon icon={CircleIcon} className="size-4" />
         <p className="font-medium text-sm">No environments in this project</p>
       </div>
     </div>

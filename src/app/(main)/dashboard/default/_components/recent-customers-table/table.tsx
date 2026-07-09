@@ -15,17 +15,18 @@ import {
   useReactTable,
   type VisibilityState,
 } from "@tanstack/react-table";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowUpDown,
-  CalendarDays,
-  ChevronLeft,
-  ChevronRight,
-  ChevronsLeft,
-  ChevronsRight,
-  CreditCard,
-  Search,
-  UsersRound,
-} from "lucide-react";
+  ArrowLeft01Icon,
+  ArrowLeftDoubleIcon,
+  ArrowRight01Icon,
+  ArrowRightDoubleIcon,
+  ArrowUpDownIcon,
+  Calendar02Icon,
+  CreditCardIcon,
+  Search01Icon,
+  UserMultipleIcon,
+} from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -130,7 +131,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
       <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
         <div className="flex flex-wrap items-center gap-2">
           <div className="relative w-full lg:w-80">
-            <Search className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
+            <HugeiconsIcon icon={Search01Icon} className="pointer-events-none absolute top-1/2 left-2.5 size-4 -translate-y-1/2 text-muted-foreground" />
             <Input
               className="h-7 rounded-[min(var(--radius-md),12px)] pl-8"
               placeholder="Search customers..."
@@ -144,7 +145,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                <UsersRound />
+                <HugeiconsIcon icon={UserMultipleIcon} />
                 Status
               </Button>
             </DropdownMenuTrigger>
@@ -167,7 +168,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                <CalendarDays />
+                <HugeiconsIcon icon={Calendar02Icon} />
                 Joined date
               </Button>
             </DropdownMenuTrigger>
@@ -192,7 +193,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                <CreditCard />
+                <HugeiconsIcon icon={CreditCardIcon} />
                 Billing
               </Button>
             </DropdownMenuTrigger>
@@ -215,7 +216,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
           <DropdownMenu>
             <DropdownMenuTrigger asChild>
               <Button variant="outline" size="sm">
-                <ArrowUpDown />
+                <HugeiconsIcon icon={ArrowUpDownIcon} />
                 Sort
               </Button>
             </DropdownMenuTrigger>
@@ -315,7 +316,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanPreviousPage()}
             >
               <span className="sr-only">Go to first page</span>
-              <ChevronsLeft className="size-4" />
+              <HugeiconsIcon icon={ArrowLeftDoubleIcon} className="size-4" />
             </Button>
             <Button
               variant="outline"
@@ -325,7 +326,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanPreviousPage()}
             >
               <span className="sr-only">Go to previous page</span>
-              <ChevronLeft className="size-4" />
+              <HugeiconsIcon icon={ArrowLeft01Icon} className="size-4" />
             </Button>
             <Button
               variant="outline"
@@ -335,7 +336,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanNextPage()}
             >
               <span className="sr-only">Go to next page</span>
-              <ChevronRight className="size-4" />
+              <HugeiconsIcon icon={ArrowRight01Icon} className="size-4" />
             </Button>
             <Button
               variant="outline"
@@ -345,7 +346,7 @@ export function RecentCustomersTable({ data }: { data: RecentCustomerRow[] }) {
               disabled={!table.getCanNextPage()}
             >
               <span className="sr-only">Go to last page</span>
-              <ChevronsRight className="size-4" />
+              <HugeiconsIcon icon={ArrowRightDoubleIcon} className="size-4" />
             </Button>
           </div>
         </div>

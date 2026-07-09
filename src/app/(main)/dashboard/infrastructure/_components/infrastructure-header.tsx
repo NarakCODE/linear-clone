@@ -1,4 +1,14 @@
-import { Box, Container, Filter, PlusCircle, RefreshCw, Search, Server, Settings } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  AddCircleIcon,
+  BoxIcon,
+  ContainerIcon,
+  FilterIcon,
+  RefreshIcon,
+  Search01Icon,
+  ServerStack01Icon,
+  Settings01Icon,
+} from "@hugeicons/core-free-icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
@@ -23,24 +33,24 @@ export function InfrastructureHeader() {
             <span className="whitespace-nowrap text-muted-foreground text-sm">Last updated: 30s ago</span>
             <div className="flex items-center gap-2">
               <Button variant="outline" size="icon-sm">
-                <RefreshCw />
+                <HugeiconsIcon icon={RefreshIcon} />
               </Button>
               <Button variant="outline" size="icon-sm">
-                <Settings data-icon="inline-start" />
+                <HugeiconsIcon icon={Settings01Icon} data-icon="inline-start" />
               </Button>
             </div>
           </div>
         </div>
         <div className="flex flex-wrap gap-2">
           <Badge variant="outline" className="h-auto gap-1 rounded-sm px-1.5 py-0.5">
-            <Container />6 Projects
+            <HugeiconsIcon icon={ContainerIcon} />6 Projects
           </Badge>
           <Badge variant="outline" className="h-auto gap-1 rounded-sm px-1.5 py-0.5">
-            <Box />
+            <HugeiconsIcon icon={BoxIcon} />
             16 Environments
           </Badge>
           <Badge variant="outline" className="h-auto gap-1 rounded-sm px-1.5 py-0.5">
-            <Server />
+            <HugeiconsIcon icon={ServerStack01Icon} />
             36 Servers
           </Badge>
           <Badge variant="outline" className="h-auto gap-1 rounded-sm px-1.5 py-0.5">
@@ -53,7 +63,7 @@ export function InfrastructureHeader() {
       <div className="flex flex-col gap-3 xl:flex-row">
         <InputGroup className="flex-1">
           <InputGroupAddon>
-            <Search />
+            <HugeiconsIcon icon={Search01Icon} />
           </InputGroupAddon>
           <InputGroupInput placeholder="Search by name or domain..." />
           <InputGroupAddon align="inline-end">
@@ -63,27 +73,27 @@ export function InfrastructureHeader() {
 
         <div className="flex flex-wrap gap-2">
           <Button variant="outline">
-            <PlusCircle data-icon="inline-start" />
+            <HugeiconsIcon icon={AddCircleIcon} data-icon="inline-start" />
             Organization
           </Button>
           <Button variant="outline">
-            <PlusCircle data-icon="inline-start" />
+            <HugeiconsIcon icon={AddCircleIcon} data-icon="inline-start" />
             Stack
           </Button>
           <Button variant="outline">
-            <PlusCircle data-icon="inline-start" />
+            <HugeiconsIcon icon={AddCircleIcon} data-icon="inline-start" />
             Cloud provider
           </Button>
           <Button variant="outline">
-            <PlusCircle data-icon="inline-start" />
+            <HugeiconsIcon icon={AddCircleIcon} data-icon="inline-start" />
             Project type
           </Button>
           <Button variant="outline">
-            <PlusCircle data-icon="inline-start" />
+            <HugeiconsIcon icon={AddCircleIcon} data-icon="inline-start" />
             Environment
           </Button>
           <Button variant="outline">
-            <Filter data-icon="inline-start" />
+            <HugeiconsIcon icon={FilterIcon} data-icon="inline-start" />
             Filters
           </Button>
         </div>

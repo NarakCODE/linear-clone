@@ -1,48 +1,49 @@
 "use client";
 
+import { HugeiconsIcon } from "@hugeicons/react";
+import type { IconSvgElement } from "@hugeicons/react";
 import {
-  ArrowUpRight,
-  BadgeCheck,
-  CalendarDays,
-  FileText,
-  Flame,
-  type LucideIcon,
-  MessageSquare,
-  Minus,
-  Paperclip,
-} from "lucide-react";
+  ArrowUpRight01Icon,
+  AttachmentIcon,
+  Calendar02Icon,
+  CheckmarkBadge01Icon,
+  File02Icon,
+  FireIcon,
+  Message01Icon,
+  MinusSignIcon,
+} from "@hugeicons/core-free-icons";
 
-import { Avatar, AvatarFallback } from "@/components/ui/avatar";
 import { Badge } from "@/components/ui/badge";
 import { Progress } from "@/components/ui/progress";
 import { Separator } from "@/components/ui/separator";
-import { cn, getInitials } from "@/lib/utils";
+import { UserAvatar } from "@/components/user-avatar";
+import { cn } from "@/lib/utils";
 
 import { tagTones } from "./data";
 import type { ColumnId, Task, TaskInsightLabel, TaskPriority } from "./types";
 
-const taskInsightIcons: Record<TaskInsightLabel, LucideIcon> = {
-  Attachments: Paperclip,
-  Comments: MessageSquare,
-  Documents: FileText,
+const taskInsightIcons: Record<TaskInsightLabel, IconSvgElement> = {
+  Attachments: AttachmentIcon,
+  Comments: Message01Icon,
+  Documents: File02Icon,
 };
 
 const priorityBadgeConfig: Record<
   TaskPriority,
-  { icon: LucideIcon; variant: "destructive" | "secondary"; className: string }
+  { icon: IconSvgElement; variant: "destructive" | "secondary"; className: string }
 > = {
   High: {
-    icon: Flame,
+    icon: FireIcon,
     variant: "destructive",
     className: "border-transparent",
   },
   Low: {
-    icon: Minus,
+    icon: MinusSignIcon,
     variant: "secondary",
     className: "bg-slate-500/10 text-slate-700 dark:bg-slate-500/15 dark:text-slate-300",
   },
   Medium: {
-    icon: ArrowUpRight,
+    icon: ArrowUpRight01Icon,
     variant: "secondary",
     className: "bg-amber-500/10 text-amber-700 dark:bg-amber-500/15 dark:text-amber-300",
   },
@@ -79,7 +80,7 @@ export function TaskCard({
               priorityBadgeConfig[task.priority].className,
             )}
           >
-            <PriorityIcon data-icon="inline-start" />
+            <HugeiconsIcon icon={PriorityIcon} data-icon="inline-start" />
             {task.priority}
           </Badge>
         </div>
@@ -89,16 +90,14 @@ export function TaskCard({
       {!showBuildingDetails ? (
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-1.5">
-            <Avatar className={cn("size-5 after:rounded-sm", owner.tone)}>
-              <AvatarFallback className="rounded-sm text-[10px]">{getInitials(owner.name)}</AvatarFallback>
-            </Avatar>
+            <UserAvatar seed={owner.name} size={20} />
 
             <span className="text-muted-foreground text-sm">{owner.name}</span>
           </div>
 
           <div className="flex min-w-0 items-center gap-1.5 text-muted-foreground">
             <span className="truncate text-sm">{task.dueDate}</span>
-            <CalendarDays className="size-3" />
+            <HugeiconsIcon icon={Calendar02Icon} className="size-3" />
           </div>
         </div>
       ) : null}
@@ -117,9 +116,7 @@ export function TaskCard({
               <span className="text-muted-foreground text-sm">Owner</span>
               <div className="flex items-center gap-1.5">
                 <span className="truncate text-muted-foreground text-sm">{owner.name}</span>
-                <Avatar className={cn("size-5 after:rounded-sm", owner.tone)}>
-                  <AvatarFallback className="rounded-sm text-[10px]">{getInitials(owner.name)}</AvatarFallback>
-                </Avatar>
+                <UserAvatar seed={owner.name} size={20} />
               </div>
             </div>
 
@@ -127,7 +124,7 @@ export function TaskCard({
               <span className="text-muted-foreground text-sm">Due date</span>
               <span className="flex items-center gap-1.5 text-muted-foreground">
                 <span className="truncate text-sm">{task.dueDate}</span>
-                <CalendarDays className="size-3" />
+                <HugeiconsIcon icon={Calendar02Icon} className="size-3" />
               </span>
             </div>
 
@@ -149,7 +146,7 @@ export function TaskCard({
       <div>
         {isDone ? (
           <div className="flex items-center gap-1 font-medium text-green-700 text-sm dark:text-green-600">
-            <BadgeCheck className="size-4" />
+            <HugeiconsIcon icon={CheckmarkBadge01Icon} className="size-4" />
             Done
           </div>
         ) : null}
@@ -161,7 +158,7 @@ export function TaskCard({
 
               return (
                 <span key={insight.label} className="flex items-center gap-1.5 text-sm">
-                  <Icon className="size-3.5" />
+                  <HugeiconsIcon icon={Icon} className="size-3.5" />
                   {insight.count}
                 </span>
               );

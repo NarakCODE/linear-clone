@@ -3,7 +3,14 @@
 
 import type { ColumnDef } from "@tanstack/react-table";
 import { addMinutes, differenceInCalendarDays, endOfToday, format, parseISO } from "date-fns";
-import { CircleAlertIcon, CircleCheckIcon, Clock3Icon, LoaderIcon, UserRound } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import {
+  AlertCircleIcon,
+  CheckmarkCircle01Icon,
+  Clock03Icon,
+  Loading01Icon,
+  UserCircleIcon,
+} from "@hugeicons/core-free-icons";
 
 import { Badge } from "@/components/ui/badge";
 import { Checkbox } from "@/components/ui/checkbox";
@@ -13,13 +20,18 @@ import type { RecentCustomerRow } from "./schema";
 function billingIcon(billing: string) {
   switch (billing) {
     case "Paid":
-      return <CircleCheckIcon className="fill-green-500 stroke-primary-foreground dark:fill-green-600" />;
+      return (
+        <HugeiconsIcon
+          icon={CheckmarkCircle01Icon}
+          className="fill-green-500 stroke-primary-foreground dark:fill-green-600"
+        />
+      );
     case "Pending":
-      return <LoaderIcon />;
+      return <HugeiconsIcon icon={Loading01Icon} />;
     case "Overdue":
-      return <CircleAlertIcon className="text-amber-600 dark:text-amber-500" />;
+      return <HugeiconsIcon icon={AlertCircleIcon} className="text-amber-600 dark:text-amber-500" />;
     case "Trial":
-      return <Clock3Icon className="text-muted-foreground" />;
+      return <HugeiconsIcon icon={Clock03Icon} className="text-muted-foreground" />;
     default:
       return null;
   }
@@ -54,7 +66,7 @@ export const recentCustomersColumns: ColumnDef<RecentCustomerRow>[] = [
     cell: ({ row }) => (
       <div className="flex items-center gap-2">
         <span className="flex size-8 items-center justify-center rounded-md border bg-muted">
-          <UserRound className="size-4 text-muted-foreground" />
+          <HugeiconsIcon icon={UserCircleIcon} className="size-4 text-muted-foreground" />
         </span>
         <div className="min-w-0 flex-1">
           <div className="flex items-end justify-between gap-3">

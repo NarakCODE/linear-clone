@@ -1,6 +1,7 @@
 "use client";
 
-import { Download } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
+import { Download01Icon } from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 import { Card, CardAction, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card";
@@ -19,7 +20,7 @@ export function SubscriberOverview() {
         <CardDescription>Recent customer records with plan, billing, status, and signup activity.</CardDescription>
         <CardAction>
           <Button variant="outline" size="sm">
-            <Download />
+            <HugeiconsIcon icon={Download01Icon} />
             Export
           </Button>
         </CardAction>

@@ -4,6 +4,7 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 
 import { ChevronRight, MailIcon, PlusCircleIcon } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 import { Button } from "@/components/ui/button";
 import { Collapsible, CollapsibleContent, CollapsibleTrigger } from "@/components/ui/collapsible";
@@ -197,7 +198,7 @@ function NavLinkIcon({ item, showFallback }: NavLinkIconProps) {
   const Icon = item.icon;
 
   if (Icon) {
-    return <Icon />;
+    return <HugeiconsIcon icon={Icon} />;
   }
 
   if (showFallback) {
@@ -215,7 +216,7 @@ function NavDropdownItem({ item, isActive, isSubItemActive }: NavDropdownItemPro
       <DropdownMenu>
         <DropdownMenuTrigger asChild>
           <SidebarMenuButton tooltip={item.title} isActive={isActive} disabled={item.disabled}>
-            {Icon ? <Icon /> : <CollapsedIconFallback title={item.title} />}
+            {Icon ? <HugeiconsIcon icon={Icon} /> : <CollapsedIconFallback title={item.title} />}
             <span>{item.title}</span>
           </SidebarMenuButton>
         </DropdownMenuTrigger>
@@ -235,7 +236,7 @@ function NavDropdownItem({ item, isActive, isSubItemActive }: NavDropdownItemPro
                     aria-current={isSubItemActive(subItem.url) ? "page" : undefined}
                     className="flex items-center gap-2"
                   >
-                    {SubIcon && <SubIcon />}
+                    {SubIcon && <HugeiconsIcon icon={SubIcon} />}
                     <span>{subItem.title}</span>
                   </Link>
                 </DropdownMenuItem>
@@ -256,7 +257,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
       <SidebarMenuItem>
         <CollapsibleTrigger asChild>
           <SidebarMenuButton tooltip={item.title} isActive={isActive} disabled={item.disabled}>
-            {Icon && <Icon />}
+            {Icon && <HugeiconsIcon icon={Icon} />}
             <span>{item.title}</span>
             <ChevronRight className="ml-auto transition-transform duration-200 group-data-[state=open]/collapsible:rotate-90" />
           </SidebarMenuButton>
@@ -281,7 +282,7 @@ function NavCollapsibleItem({ item, isActive, defaultOpen, isSubItemActive }: Na
                       target={subItem.newTab ? "_blank" : undefined}
                       rel={subItem.newTab ? "noreferrer" : undefined}
                     >
-                      {SubIcon && <SubIcon />}
+                      {SubIcon && <HugeiconsIcon icon={SubIcon} />}
                       <span>{subItem.title}</span>
                     </Link>
                   </SidebarMenuSubButton>

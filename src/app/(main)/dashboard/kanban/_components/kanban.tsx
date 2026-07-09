@@ -21,19 +21,20 @@ import {
   SortableContext,
   sortableKeyboardCoordinates,
 } from "@dnd-kit/sortable";
+import { HugeiconsIcon } from "@hugeicons/react";
 import {
-  ArrowUpDown,
-  Bot,
-  ChevronDown,
-  Kanban as KanbanIcon,
-  LayoutTemplate,
-  List,
-  Plus,
-  Search,
-  SlidersHorizontal,
-  Table2,
-  Upload,
-} from "lucide-react";
+  Add01Icon,
+  ArrowDown01Icon,
+  ArrowUpDownIcon,
+  BotIcon,
+  KanbanIcon,
+  Layout01Icon,
+  ListViewIcon,
+  Search01Icon,
+  SlidersHorizontalIcon,
+  Table01Icon,
+  Upload01Icon,
+} from "@hugeicons/core-free-icons";
 
 import { Button } from "@/components/ui/button";
 import { ButtonGroup, ButtonGroupSeparator } from "@/components/ui/button-group";
@@ -48,6 +49,7 @@ import { Tabs, TabsList, TabsTrigger } from "@/components/ui/tabs";
 
 import { columnIds, columns } from "./data";
 import { KanbanColumn } from "./kanban-column";
+import { KanbanListView } from "./kanban-list-view";
 import { TaskCard } from "./task-card";
 import type { BoardState, ColumnId, Task } from "./types";
 import { findColumnId, findTask } from "./utils";
@@ -61,6 +63,7 @@ export function Kanban({ initialBoard }: KanbanProps) {
   const [columnOrder, setColumnOrder] = React.useState<ColumnId[]>(columnIds);
   const [activeTask, setActiveTask] = React.useState<Task | null>(null);
   const [activeColumnId, setActiveColumnId] = React.useState<ColumnId | null>(null);
+  const [view, setView] = React.useState<"board" | "list" | "table">("board");
   const boardBeforeDrag = React.useRef<BoardState | null>(null);
   const orderedColumns = columnOrder.flatMap((columnId) => columns.find((column) => column.id === columnId) ?? []);
 
@@ -171,20 +174,20 @@ export function Kanban({ initialBoard }: KanbanProps) {
   }
 
   return (
-    <div className="flex h-[calc(100dvh-var(--dashboard-header-height))] min-h-0 min-w-0 flex-col overflow-hidden">
+    <div className="flex h-[calc(100dvh-var(--dashboard-header-height))] min-h-0 min-w-0 flex-col overflow-hidden ">
       <div className="flex shrink-0 flex-col gap-3 border-b px-4 py-3 lg:flex-row lg:items-center lg:justify-between lg:px-6">
-        <Tabs defaultValue="board" className="min-w-0">
+        <Tabs value={view} onValueChange={(v) => setView(v as "board" | "list" | "table")} className="min-w-0">
           <TabsList className="w-full *:data-[slot=tabs-trigger]:flex-1 sm:w-fit sm:*:data-[slot=tabs-trigger]:flex-none">
             <TabsTrigger value="board" className="gap-2">
-              <KanbanIcon />
+              <HugeiconsIcon icon={KanbanIcon} />
               Board
             </TabsTrigger>
             <TabsTrigger value="list" className="gap-2">
-              <List />
+              <HugeiconsIcon icon={ListViewIcon} />
               List
             </TabsTrigger>
             <TabsTrigger value="table" className="gap-2">
-              <Table2 />
+              <HugeiconsIcon icon={Table01Icon} />
               Table
             </TabsTrigger>
           </TabsList>
@@ -194,40 +197,40 @@ export function Kanban({ initialBoard }: KanbanProps) {
           <InputGroup className="min-w-0 sm:w-64 2xl:w-48">
             <InputGroupInput type="search" placeholder="Search tasks" />
             <InputGroupAddon>
-              <Search />
+              <HugeiconsIcon icon={Search01Icon} />
             </InputGroupAddon>
           </InputGroup>
           <Button variant="outline" className="w-full sm:w-auto">
-            <SlidersHorizontal data-icon="inline-start" />
+            <HugeiconsIcon icon={SlidersHorizontalIcon} data-icon="inline-start" />
             Filter
           </Button>
           <Button variant="outline" className="w-full sm:w-auto">
-            <ArrowUpDown data-icon="inline-start" />
+            <HugeiconsIcon icon={ArrowUpDownIcon} data-icon="inline-start" />
             Sort
           </Button>
           <ButtonGroup className="w-full sm:w-fit">
             <Button className="flex-1 sm:flex-none">
-              <Plus data-icon="inline-start" />
+              <HugeiconsIcon icon={Add01Icon} data-icon="inline-start" />
               Add task
             </Button>
             <ButtonGroupSeparator />
             <DropdownMenu>
               <DropdownMenuTrigger asChild>
                 <Button aria-label="Open add task menu">
-                  <ChevronDown />
+                  <HugeiconsIcon icon={ArrowDown01Icon} />
                 </Button>
               </DropdownMenuTrigger>
               <DropdownMenuContent align="end" className="w-48">
                 <DropdownMenuItem>
-                  <Upload />
+                  <HugeiconsIcon icon={Upload01Icon} />
                   Import CSV
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <LayoutTemplate />
+                  <HugeiconsIcon icon={Layout01Icon} />
                   Add from template
                 </DropdownMenuItem>
                 <DropdownMenuItem>
-                  <Bot />
+                  <HugeiconsIcon icon={BotIcon} />
                   Create automation
                 </DropdownMenuItem>
               </DropdownMenuContent>
@@ -236,28 +239,34 @@ export function Kanban({ initialBoard }: KanbanProps) {
         </div>
       </div>
 
-      <DndContext
-        id="kanban-board"
-        sensors={sensors}
-        collisionDetection={closestCorners}
-        onDragStart={handleDragStart}
-        onDragOver={handleDragOver}
-        onDragEnd={handleDragEnd}
-        onDragCancel={handleDragCancel}
-      >
-        <div className="scrollbar-thin min-h-0 min-w-0 flex-1 overflow-x-auto overflow-y-hidden bg-muted/25 px-4 pt-4 pb-0 [scrollbar-color:var(--border)_transparent] lg:px-5 lg:pt-5 [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1">
-          <div className="inline-grid h-full min-w-full grid-cols-[repeat(5,minmax(20rem,1fr))] gap-4">
-            <SortableContext items={columnOrder} strategy={horizontalListSortingStrategy}>
-              {orderedColumns.map((column) => (
-                <KanbanColumn key={column.id} column={column} tasks={board[column.id]} />
-              ))}
-            </SortableContext>
-          </div>
-        </div>
-        <DragOverlay dropAnimation={null}>
-          {activeTask ? <TaskCard task={activeTask} columnId={activeColumnId ?? undefined} isOverlay /> : null}
-        </DragOverlay>
-      </DndContext>
+      <div className="flex min-h-0 flex-1 flex-col bg-muted/25 p-4 lg:p-5">
+        {view === "list" ? (
+          <KanbanListView board={board} />
+        ) : (
+          <DndContext
+            id="kanban-board"
+            sensors={sensors}
+            collisionDetection={closestCorners}
+            onDragStart={handleDragStart}
+            onDragOver={handleDragOver}
+            onDragEnd={handleDragEnd}
+            onDragCancel={handleDragCancel}
+          >
+            <div className="scrollbar-thin min-h-0 min-w-0 flex-1 overflow-x-auto overflow-y-hidden [scrollbar-color:var(--border)_transparent] [&::-webkit-scrollbar-thumb]:rounded-full [&::-webkit-scrollbar-thumb]:bg-border [&::-webkit-scrollbar-track]:bg-transparent [&::-webkit-scrollbar]:h-1">
+              <div className="inline-grid h-full min-w-full grid-cols-[repeat(5,minmax(20rem,1fr))] gap-4">
+                <SortableContext items={columnOrder} strategy={horizontalListSortingStrategy}>
+                  {orderedColumns.map((column) => (
+                    <KanbanColumn key={column.id} column={column} tasks={board[column.id]} />
+                  ))}
+                </SortableContext>
+              </div>
+            </div>
+            <DragOverlay dropAnimation={null}>
+              {activeTask ? <TaskCard task={activeTask} columnId={activeColumnId ?? undefined} isOverlay /> : null}
+            </DragOverlay>
+          </DndContext>
+        )}
+      </div>
     </div>
   );
 }

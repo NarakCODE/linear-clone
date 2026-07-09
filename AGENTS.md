@@ -30,22 +30,22 @@ Do not modify files inside `src/components/ui/` or `src/components/calendar/`. K
 
 ## Setup
 
-This project uses npm.
+This project uses pnpm.
 
 ```bash
-npm install
-npm run dev
+pnpm install
+pnpm run dev
 ```
 
 Available commands:
 
 ```bash
-npm run build
-npm run lint
-npm run format
-npm run check
-npm run check:fix
-npm run generate:presets
+pnpm run build
+pnpm run lint
+pnpm run format
+pnpm run check
+pnpm run check:fix
+pnpm run generate:presets
 ```
 
 There is currently no automated test command. Run build, lint, check, or other validation commands only when the user explicitly requests that validation.

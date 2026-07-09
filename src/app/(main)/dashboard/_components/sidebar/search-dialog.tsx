@@ -5,6 +5,7 @@ import * as React from "react";
 import { useRouter } from "next/navigation";
 
 import { Search } from "lucide-react";
+import { HugeiconsIcon } from "@hugeicons/react";
 
 import { Button } from "@/components/ui/button";
 import {
@@ -121,7 +122,7 @@ export function SearchDialog() {
               onSelect={() => handleSelect(item)}
             >
               <span className="flex min-w-0 items-center gap-2">
-                {item.icon && <item.icon />}
+                {item.icon && <HugeiconsIcon icon={item.icon} />}
                 <span className="truncate">{item.label}</span>
               </span>
             </CommandItem>

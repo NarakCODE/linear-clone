@@ -1,25 +1,25 @@
+import type { IconSvgElement } from "@hugeicons/react";
 import {
-  Banknote,
-  Calendar,
-  ChartBar,
-  CheckSquare,
-  Fingerprint,
-  Forklift,
-  Gauge,
-  GraduationCap,
-  Kanban,
-  LayoutDashboard,
-  ListTodo,
-  Lock,
-  type LucideIcon,
-  Mail,
-  MessageSquare,
-  ReceiptText,
-  Server,
-  ShoppingBag,
-  SquareArrowUpRight,
-  Users,
-} from "lucide-react";
+  BarChartIcon,
+  Calendar01Icon,
+  CheckListIcon,
+  CheckmarkSquare01Icon,
+  DashboardSquare01Icon,
+  FingerPrintIcon,
+  ForkliftIcon,
+  GaugeIcon,
+  Invoice01Icon,
+  KanbanIcon,
+  LockIcon,
+  Mail01Icon,
+  Message01Icon,
+  Money01Icon,
+  Mortarboard01Icon,
+  ServerStack01Icon,
+  ShoppingBag01Icon,
+  SquareArrowUpRightIcon,
+  UserMultipleIcon,
+} from "@hugeicons/core-free-icons";
 
 export type NavBadge = "new" | "soon";
 
@@ -27,7 +27,7 @@ export interface NavSubItem {
   id: string;
   title: string;
   url: string;
-  icon?: LucideIcon;
+  icon?: IconSvgElement;
   badge?: NavBadge;
   disabled?: boolean;
   newTab?: boolean;
@@ -36,7 +36,7 @@ export interface NavSubItem {
 interface NavItemBase {
   id: string;
   title: string;
-  icon?: LucideIcon;
+  icon?: IconSvgElement;
   badge?: NavBadge;
   disabled?: boolean;
   newTab?: boolean;
@@ -68,55 +68,55 @@ export const sidebarItems: NavGroup[] = [
         id: "default",
         title: "Default",
         url: "/dashboard/default",
-        icon: LayoutDashboard,
+        icon: DashboardSquare01Icon,
       },
       {
         id: "crm",
         title: "CRM",
         url: "/dashboard/crm",
-        icon: ChartBar,
+        icon: BarChartIcon,
       },
       {
         id: "finance",
         title: "Finance",
         url: "/dashboard/finance",
-        icon: Banknote,
+        icon: Money01Icon,
       },
       {
         id: "analytics",
         title: "Analytics",
         url: "/dashboard/analytics",
-        icon: Gauge,
+        icon: GaugeIcon,
       },
       {
         id: "productivity",
         title: "Productivity",
         url: "/dashboard/productivity",
-        icon: ListTodo,
+        icon: CheckListIcon,
       },
       {
         id: "ecommerce",
         title: "E-commerce",
         url: "/dashboard/ecommerce",
-        icon: ShoppingBag,
+        icon: ShoppingBag01Icon,
       },
       {
         id: "academy",
         title: "Academy",
         url: "/dashboard/academy",
-        icon: GraduationCap,
+        icon: Mortarboard01Icon,
       },
       {
         id: "logistics",
         title: "Logistics",
         url: "/dashboard/logistics",
-        icon: Forklift,
+        icon: ForkliftIcon,
       },
       {
         id: "infrastructure",
         title: "Infrastructure",
         url: "/dashboard/infrastructure",
-        icon: Server,
+        icon: ServerStack01Icon,
         badge: "new",
       },
     ],
@@ -129,55 +129,55 @@ export const sidebarItems: NavGroup[] = [
         id: "email",
         title: "Email",
         url: "/dashboard/mail",
-        icon: Mail,
+        icon: Mail01Icon,
       },
       {
         id: "chat",
         title: "Chat",
         url: "/dashboard/chat",
-        icon: MessageSquare,
+        icon: Message01Icon,
       },
       {
         id: "calendar",
         title: "Calendar",
         url: "/dashboard/calendar",
-        icon: Calendar,
+        icon: Calendar01Icon,
       },
       {
         id: "kanban",
         title: "Kanban",
         url: "/dashboard/kanban",
-        icon: Kanban,
+        icon: KanbanIcon,
       },
       {
         id: "tasks",
         title: "Tasks",
         url: "/dashboard/tasks",
-        icon: CheckSquare,
+        icon: CheckmarkSquare01Icon,
         badge: "new",
       },
       {
         id: "invoice",
         title: "Invoice",
         url: "/dashboard/invoice",
-        icon: ReceiptText,
+        icon: Invoice01Icon,
       },
       {
         id: "users",
         title: "Users",
         url: "/dashboard/users",
-        icon: Users,
+        icon: UserMultipleIcon,
       },
       {
         id: "roles",
         title: "Roles",
         url: "/dashboard/roles",
-        icon: Lock,
+        icon: LockIcon,
       },
       {
         id: "authentication",
         title: "Authentication",
-        icon: Fingerprint,
+        icon: FingerPrintIcon,
         subItems: [
           { id: "auth-login-v1", title: "Login v1", url: "/auth/v1/login", newTab: true },
           { id: "auth-login-v2", title: "Login v2", url: "/auth/v2/login", newTab: true },
@@ -211,7 +211,7 @@ export const sidebarItems: NavGroup[] = [
         id: "others",
         title: "Others",
         url: "/dashboard/coming-soon",
-        icon: SquareArrowUpRight,
+        icon: SquareArrowUpRightIcon,
         badge: "soon",
         disabled: true,
       },
