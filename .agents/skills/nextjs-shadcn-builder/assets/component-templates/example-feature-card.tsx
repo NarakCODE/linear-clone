@@ -9,63 +9,70 @@
  * - Clean composition pattern
  */
 
-import { Card, CardContent, CardDescription, CardFooter, CardHeader, CardTitle } from "@/components/ui/card"
-import { Button } from "@/components/ui/button"
-import { Badge } from "@/components/ui/badge"
-import { ArrowRight } from "lucide-react"
+import {
+	Card,
+	CardContent,
+	CardDescription,
+	CardFooter,
+	CardHeader,
+	CardTitle,
+} from "@/components/ui/card";
+import { Button } from "@/components/ui/button";
+import { Badge } from "@/components/ui/badge";
+import { ArrowRight } from "lucide-react";
 
 interface Feature {
-  id: string
-  title: string
-  description: string
-  category: string
-  status: "active" | "beta" | "coming-soon"
+	id: string;
+	title: string;
+	description: string;
+	category: string;
+	status: "active" | "beta" | "coming-soon";
 }
 
 interface FeatureCardProps {
-  feature: Feature
-  onLearnMore?: (featureId: string) => void
+	feature: Feature;
+	onLearnMore?: (featureId: string) => void;
 }
 
 export function FeatureCard({ feature, onLearnMore }: FeatureCardProps) {
-  const statusVariant = {
-    active: "default" as const,
-    beta: "secondary" as const,
-    "coming-soon": "outline" as const,
-  }
+	const statusVariant = {
+		active: "default" as const,
+		beta: "secondary" as const,
+		"coming-soon": "outline" as const,
+	};
 
-  return (
-    <Card className="w-full max-w-md hover:shadow-lg transition-shadow">
-      <CardHeader>
-        <div className="flex items-start justify-between">
-          <div className="space-y-1">
-            <CardTitle className="text-2xl">{feature.title}</CardTitle>
-            <CardDescription>{feature.category}</CardDescription>
-          </div>
-          <Badge variant={statusVariant[feature.status]}>
-            {feature.status.replace("-", " ")}
-          </Badge>
-        </div>
-      </CardHeader>
+	return (
+		<Card className="w-full max-w-md hover:shadow-lg transition-shadow">
+			<CardHeader>
+				<div className="flex items-start justify-between">
+					<div className="space-y-1">
+						<CardTitle className="text-2xl">{feature.title}</CardTitle>
+						<CardDescription>{feature.category}</CardDescription>
+					</div>
+					<Badge variant={statusVariant[feature.status]}>
+						{feature.status.replace("-", " ")}
+					</Badge>
+				</div>
+			</CardHeader>
 
-      <CardContent>
-        <p className="text-sm text-muted-foreground leading-relaxed">
-          {feature.description}
-        </p>
-      </CardContent>
+			<CardContent>
+				<p className="text-sm text-muted-foreground leading-relaxed">
+					{feature.description}
+				</p>
+			</CardContent>
 
-      <CardFooter>
-        <Button
-          className="w-full"
-          onClick={() => onLearnMore?.(feature.id)}
-          variant="default"
-        >
-          Learn More
-          <ArrowRight className="ml-2 h-4 w-4" />
-        </Button>
-      </CardFooter>
-    </Card>
-  )
+			<CardFooter>
+				<Button
+					className="w-full"
+					onClick={() => onLearnMore?.(feature.id)}
+					variant="default"
+				>
+					Learn More
+					<ArrowRight className="ml-2 h-4 w-4" />
+				</Button>
+			</CardFooter>
+		</Card>
+	);
 }
 
 /**

@@ -1,96 +1,31 @@
-# AGENTS.md
+# Repository Guidelines
 
-## Project overview
+## Project Structure
 
-Studio Admin is a responsive admin dashboard built with Next.js 16, React 19, TypeScript, Tailwind CSS v4, and shadcn/ui.
+This is a pnpm/Turborepo monorepo. The primary product is the Next.js app in `apps/client/src/`; the secondary documentation app is `apps/docs/`. Shared packages live in `packages/`, including `packages/ui`, `packages/eslint-config`, and `packages/typescript-config`.
 
-This repository uses the shadcn `radix-nova` style. The shadcn CLI reports `base: "radix"`, which refers to Radix UI. Always inspect the local components in `src/components/ui/` because individual wrappers may use different primitives.
+Within the client app, routes are under `src/app/` (including workspace routes in `src/app/[workspaceSlug]/`), shared components are in `src/components/`, UI primitives are in `src/components/ui/`, and shared hooks/utilities/data live in `src/hooks/`, `src/lib/`, `src/data/`, and `src/navigation/`. Keep route-specific components in that route’s `_components/` directory. Theme presets and global styles are in `src/styles/` and `src/app/globals.css`.
 
-<!-- BEGIN:nextjs-agent-rules -->
+## Development Commands
 
-# Next.js: ALWAYS read docs before coding
-
-Before any Next.js work, find and read the relevant doc in `node_modules/next/dist/docs/`. Your training data is outdated — the docs are the source of truth.
-
-<!-- END:nextjs-agent-rules -->
-
-## shadcn skill
-
-Use the shadcn skill for all work involving shadcn/ui components, styling, composition, registries, presets, or `components.json`.
-
-If the skill is not available, install it with:
+Run from the repository root:
 
 ```bash
-npx skills add shadcn/ui
+pnpm install                         # Install workspace dependencies
+pnpm dev                             # Start all persistent dev tasks
+pnpm --filter @repo/client dev       # Start only the client app
+pnpm build                           # Build all packages and apps through Turbo
+pnpm lint                            # Run workspace lint tasks
+pnpm check-types                     # Run TypeScript checks
+pnpm format                          # Format tracked TS, TSX, and Markdown files
 ```
 
-The skill contains the component, styling, composition, accessibility, and CLI rules. Do not duplicate those rules here. Always inspect the local component source before using it.
+For focused validation, use `pnpm --filter @repo/client lint`, `check-types`, or `build`. There is currently no automated test command; validate UI changes with the client checks and relevant manual flows.
 
-Do not modify files inside `src/components/ui/` or `src/components/calendar/`. Keep these components intact and apply styling or customization where they are used.
+## Coding Style and Naming
 
-## Setup
+Use TypeScript strict mode, two-space indentation, double quotes, semicolons, organized imports, and a 120-character line width. Biome enforces client formatting and lint rules. Use the `@/*` alias for imports. Name React components in PascalCase, hooks with `use-` names, and route files with Next.js conventions such as `page.tsx`, `layout.tsx`, and `loading.tsx`. Keep pages server-rendered by default and isolate browser interaction in Client Components. Reuse local shadcn primitives and semantic theme tokens before adding new styles or dependencies.
 
-This project uses pnpm.
+## Commits and Pull Requests
 
-```bash
-pnpm install
-pnpm run dev
-```
-
-Available commands:
-
-```bash
-pnpm run build
-pnpm run lint
-pnpm run format
-pnpm run check
-pnpm run check:fix
-pnpm run generate:presets
-```
-
-There is currently no automated test command. Run build, lint, check, or other validation commands only when the user explicitly requests that validation.
-
-## Co-location-based structure
-
-Keep feature code close to the route that owns it.
-
-- Dashboard routes: `src/app/(main)/dashboard/<screen>/page.tsx`
-- Screen-specific components, data, and schemas: `src/app/(main)/dashboard/<screen>/_components/`
-- Shared dashboard components: `src/app/(main)/dashboard/_components/`
-- Shared application components: `src/components/`
-- Local shadcn components: `src/components/ui/`
-- Shared hooks and utilities: `src/hooks/` and `src/lib/`
-- Theme presets: `src/styles/presets/`
-
-Keep a component inside its route until it is reused by another feature. Do not move screen-specific code into a shared directory preemptively.
-
-## Creating or extending a screen
-
-1. Inspect the closest current screen before writing code. Finance, Infrastructure, CRM, and Analytics are useful references. Do not use routes under `(legacy)` as references for new screens unless maintaining a legacy route.
-2. When reproducing a UI from a screenshot or image, follow its visual direction closely, including layout, hierarchy, spacing, component structure, and important details. Implement it with the project's existing components and semantic theme tokens rather than copying raw color values. If the design needs a color that is not available through the existing theme tokens, or the user explicitly requests a non-theme color, use a named color from Tailwind's default palette. Do not use arbitrary hex, RGB, HSL, or OKLCH values.
-3. Reuse the existing dashboard shell, local components, layout controls, and theme tokens.
-4. Break each new page into focused components inside the route's `_components/` directory. Keep `page.tsx` small and focused on composing those pieces.
-5. Keep `page.tsx` as a Server Component by default. Move interactive or browser-dependent code into a dedicated Client Component.
-6. Add the screen to `src/navigation/sidebar/sidebar-items.ts` when it should appear in the dashboard navigation.
-7. Decide the information hierarchy before choosing widgets. Let the content determine the page structure.
-8. Keep the established visual rhythm where it fits: compact spacing, clear typography hierarchy, responsive action rows, and grids that collapse cleanly on smaller screens.
-9. Widget selection is not a fixed formula. Try different arrangements of cards, resource rows, meters, charts, tabs, empty states, and actions, then keep the version that communicates the content clearly and feels consistent with the project.
-10. Match nearby screens in card density, borders, radius, spacing, content width, and responsive behavior.
-11. Use semantic theme tokens so new screens work with light mode, dark mode, and the existing theme presets.
-12. Handle relevant loading, empty, error, disabled, and overflow states.
-13. Keep screens accessible with semantic HTML, keyboard support, visible focus states, labels, and appropriate ARIA attributes.
-
-## Code conventions
-
-- TypeScript strict mode is enabled. Use precise types and avoid `any`.
-- Use the existing `@/` import aliases.
-- Follow the Biome configuration: double quotes, semicolons, two-space indentation, sorted imports, and a 120-character line width.
-- Avoid unnecessary dependencies.
-- Keep changes focused and do not refactor unrelated files.
-
-## Contributions
-
-- Use conventional commit prefixes such as `feat:`, `fix:`, `refactor:`, `docs:`, and `chore:`.
-- Include screenshots for new screens and material visual changes. Include mobile and dark-theme states when relevant.
-- Explain new reusable patterns or dependencies in the pull request.
-- Follow `CONTRIBUTING.md` for the contribution workflow.
+Use concise Conventional Commit prefixes such as `feat:`, `fix:`, `refactor:`, `docs:`, and `chore:`; recent history follows this style. Keep commits focused. Pull requests should explain the change and its scope, link related issues when applicable, and include screenshots for new or materially changed UI. Include mobile and dark-theme states when they are relevant, and call out any new reusable pattern, dependency, or known validation limitation.

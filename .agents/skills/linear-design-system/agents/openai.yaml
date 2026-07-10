@@ -1,0 +1,4 @@
+interface:
+  display_name: "Linear Design System"
+  short_description: "Build UI with the repo design system"
+  default_prompt: "Use $linear-design-system to build or refine this UI with the current repo design system."
